@@ -1,0 +1,16 @@
+# Kredensial pribadi & konfigurasi lokal
+.clasp.json
+.clasprc.json
+
+# Cache & hasil build Android
+apk-project/.gradle/
+apk-project/build/
+apk-project/app/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
