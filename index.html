@@ -15,7 +15,7 @@
       color: #f0f6fc !important;
       overflow-x: hidden;
     }
-    #appSplashScreen {
+    #appSplashScreen:not(.hidden) {
       position: fixed;
       inset: 0;
       z-index: 120;
@@ -25,7 +25,14 @@
       align-items: center;
       justify-content: center;
     }
-    #pinLockScreen {
+    #appSplashScreen.hidden,
+    #pinLockScreen.hidden {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+    #pinLockScreen:not(.hidden) {
       position: fixed;
       inset: 0;
       z-index: 100;
@@ -3988,8 +3995,14 @@
       if (!splash) return;
       if (isAuth === '1') {
         splash.classList.add('hidden');
+        splash.style.display = 'none';
+        splash.style.pointerEvents = 'none';
+        splash.style.opacity = '0';
         return;
       }
+      splash.style.display = '';
+      splash.style.pointerEvents = '';
+      splash.style.opacity = '';
       splash.classList.remove('hidden');
       splash.classList.remove('splash-leaving');
       clearTimeout(_splashTimer);
@@ -4001,9 +4014,12 @@
       const splash = document.getElementById('appSplashScreen');
       if (!splash || splash.classList.contains('hidden')) return;
       splash.classList.add('splash-leaving');
+      splash.style.pointerEvents = 'none';
       setTimeout(function () {
         splash.classList.add('hidden');
         splash.classList.remove('splash-leaving');
+        splash.style.display = 'none';
+        splash.style.opacity = '0';
       }, 450);
     }
 
@@ -4011,9 +4027,14 @@
       const isAuth = sessionStorage.getItem('udpuma_auth');
       const lockScreen = document.getElementById('pinLockScreen');
       if (isAuth === '1') {
-        if (lockScreen) lockScreen.classList.add('hidden');
+        if (lockScreen) {
+          lockScreen.classList.add('hidden');
+          lockScreen.style.display = 'none';
+        }
       } else {
         if (lockScreen) {
+          lockScreen.style.display = '';
+          lockScreen.style.pointerEvents = '';
           lockScreen.classList.remove('hidden');
           lockScreen.classList.remove('pin-unlocking');
         }
@@ -4075,6 +4096,7 @@
           lockScreen.classList.add('pin-unlocking');
           setTimeout(function () {
             lockScreen.classList.add('hidden');
+            lockScreen.style.display = 'none';
             lockScreen.classList.remove('pin-unlocking');
             if (promptEl) promptEl.textContent = "Masukkan PIN Keamanan";
             clearPinKey();
@@ -4101,7 +4123,11 @@
       sessionStorage.removeItem('udpuma_auth');
       clearPinKey();
       const lockScreen = document.getElementById('pinLockScreen');
-      if (lockScreen) lockScreen.classList.remove('hidden');
+      if (lockScreen) {
+        lockScreen.style.display = '';
+        lockScreen.style.pointerEvents = '';
+        lockScreen.classList.remove('hidden');
+      }
       showToast("Aplikasi terkunci. Masukkan PIN untuk membuka.", "info");
     }
 
