@@ -4,7 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080c14">
   <title>UD. PUMA - Manajemen Keuangan, Kasir & Invoice Material</title>
+  <!-- Critical Inline CSS: Anti Blank Putih sebelum Tailwind CDN selesai dimuat -->
+  <style id="critical-dark-boot">
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #080c14 !important;
+      color: #f0f6fc !important;
+      overflow-x: hidden;
+    }
+    #appSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: #060911;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #pinLockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #080c14;
+    }
+  </style>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js via CDN untuk Grafik Interaktif Modern -->
@@ -3542,9 +3569,9 @@
     };
 
     // =========================================================================
-    // 1. ARSITEKTUR OPSI 1: KONEKTOR API MANDIRI (VS CODE, LOCALHOST & APK)
+    // 1. ARSITEKTUR OPSI 1: KONEKTOR API MANDIRI (VS CODE, GITHUB PAGES & APK)
     // =========================================================================
-    const DEFAULT_GAS_API_URL = "";
+    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycby88nErTvyAtBw_Jb4pQ02x34NJ9p5q7XIOUA9d3RA2qjYutv7gWk7sdgDKYOnE8frzeg/exec";
     let GAS_API_URL = localStorage.getItem('udpuma_gas_url') || DEFAULT_GAS_API_URL;
 
     function getActiveGasApiUrl() {

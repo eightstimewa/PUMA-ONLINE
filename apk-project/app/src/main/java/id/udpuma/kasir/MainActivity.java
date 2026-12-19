@@ -29,9 +29,10 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
 
     // ============================================================
-    // URL Google Apps Script Web App UD. PUMA
+    // URL Frontend Standalone (GitHub Pages - Bebas Banner Google Apps Script)
+    // Data tetap tersambung otomatis ke Google Sheets lewat REST API di index.html
     // ============================================================
-    private static final String WEB_APP_URL = "https://script.google.com/macros/s/AKfycby88nErTvyAtBw_Jb4pQ02x34NJ9p5q7XIOUA9d3RA2qjYutv7gWk7sdgDKYOnE8frzeg/exec";
+    private static final String WEB_APP_URL = "https://eightstimewa.github.io/PUMA-ONLINE/";
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -139,10 +140,13 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
 
-        // User Agent: tetap browser normal agar GAS dapat doGet
+        // Latar belakang WebView gelap permanen (anti kedip/blank putih)
+        webView.setBackgroundColor(0xFF080C14);
+
+        // User Agent: tetap browser normal agar API & CDN berjalan lancar
         settings.setUserAgentString(
             "Mozilla/5.0 (Linux; Android 11; Mobile) AppleWebKit/537.36 " +
-            "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 UDPumaKasir/4.1"
+            "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 UDPumaKasir/4.3"
         );
 
         // WebViewClient: handle navigation internal
@@ -174,10 +178,18 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
-                hideNativeSplashOverlay();
-                // Inject CSS tambahan untuk menyembunyikan header GAS
+                // Tunggu sejenak agar frame gelap & splash/PIN tergambar sempurna sebelum native splash memudar
+                view.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        hideNativeSplashOverlay();
+                    }
+                }, 250);
+                // Inject CSS tambahan agar terasa seperti aplikasi native murni
                 view.evaluateJavascript(
                     "(function() {" +
+                    "  document.documentElement.style.backgroundColor = '#080c14';" +
+                    "  document.body.style.backgroundColor = '#080c14';" +
                     "  var style = document.createElement('style');" +
                     "  style.textContent = 'body { -webkit-user-select: none; } " +
                     "  ::-webkit-scrollbar { display: none; }';" +
